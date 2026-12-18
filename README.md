@@ -1,5 +1,7 @@
 # Linial’s digraph conjectures and orthogonal colourings
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25390952.svg)](https://doi.org/10.5281/zenodo.25390952) · **Zenodo (PDF + archive):** [10.5281/zenodo.25390952](https://zenodo.org/records/25390952) (Concept DOI: [10.5281/zenodo.25390951](https://doi.org/10.5281/zenodo.25390951)) · **Writeup:** [kevencrick.com/p/linial-digraph-conjectures-lean4/](https://kevencrick.com/p/linial-digraph-conjectures-lean4/)
+
 A Lean 4 formalization of the main results of Hui Lei, Yongtang Shi and Zhenyu Yang, *Proof of Linial's conjectures on path partitions and colourings of digraphs* (arXiv:2612.28170v1). It uses only the Lean core library (`Init`) and has no other dependencies. The paper proves both of Linial's conjectures (Linial, J. Combin. Theory Ser. A 30 (1981) 331–334). The formalization also proves two families of examples that show two size bounds are sharp (not stated in arXiv:2612.28170; priority unassessed).
 
 **Author of the formalization:** Keven Crick (ORCID 0009-0005-1705-5205).
