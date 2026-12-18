@@ -1,0 +1,164 @@
+\documentclass[10pt,letterpaper]{article}
+
+\usepackage[margin=0.78in,top=0.76in,bottom=0.78in,headheight=19pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{colortbl}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{caption}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage[most]{tcolorbox}
+\usepackage{xurl}
+\usepackage[
+  colorlinks=true,
+  linkcolor=NavyAccent,
+  citecolor=TealAccent,
+  urlcolor=NavyAccent,
+  pdftitle={Linial's Digraph Conjectures and Orthogonal Colourings},
+  pdfauthor={Keven Crick},
+  pdfsubject={Linial's Conjecture, Path Partitions, Digraph Colouring, Berge's Conjecture, Orthogonal Colourings, Lean 4}
+]{hyperref}
+\emergencystretch=2.4em
+
+% Cohesive colorblind-safe palette
+\definecolor{NavyAccent}{HTML}{1B3B6F}
+\definecolor{TealAccent}{HTML}{0F766E}
+\definecolor{SlateText}{HTML}{334155}
+\definecolor{TintBlue}{HTML}{F0F5FA}
+\definecolor{RowShade}{HTML}{F8FAFC}
+
+% Section formatting
+\titleformat{\section}{\large\bfseries\color{NavyAccent}}{\thesection}{0.7em}{}
+\titleformat{\subsection}{\normalsize\bfseries\color{SlateText}}{\thesubsection}{0.6em}{}
+\titlespacing*{\section}{0pt}{8.5pt plus 2pt minus 1pt}{3pt plus 1pt}
+\titlespacing*{\subsection}{0pt}{6pt plus 1.5pt minus 1pt}{2.5pt plus 1pt}
+
+% Captions
+\captionsetup{font=small,labelfont={bf,color=NavyAccent},skip=4.5pt}
+
+% Header & footer
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\color{SlateText}\textit{Linial's Digraph Conjectures and Orthogonal Colourings}}
+\fancyhead[R]{\footnotesize\color{SlateText}v1.0.0 --- December 2026}
+\fancyfoot[C]{\footnotesize\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{NavyAccent!35}\leaders\hrule height \headrulewidth\hfill}}
+
+% Theorem environments
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+% Callout box
+\newtcolorbox{scopebox}[1]{
+  colback=TintBlue,
+  colframe=NavyAccent!70,
+  fonttitle=\bfseries\small,
+  title={#1},
+  left=8pt,right=8pt,top=5pt,bottom=5pt,
+  boxrule=0.6pt,arc=2pt
+}
+
+\begin{document}
+
+% Title block
+\thispagestyle{plain}
+\begin{center}
+  {\Large\bfseries\color{NavyAccent} Linial's Digraph Conjectures and Orthogonal Colourings}\\[9pt]
+  {\large\bfseries Keven Crick}\\[3pt]
+  {\small Independent Researcher \quad $\cdot$ \quad \texttt{kevencrick@icloud.com} \quad $\cdot$ \quad ORCID: \href{https://orcid.org/0009-0005-1705-5205}{\texttt{0009-0005-1705-5205}}}\\[4pt]
+  {\footnotesize Version \texttt{1.0.0} \quad $\cdot$ \quad December 18, 2026 \quad $\cdot$ \quad License: Apache-2.0 \quad $\cdot$ \quad Pure \texttt{Lean~4.37.0} (\texttt{Init} only)}
+\end{center}
+\vspace{3pt}
+
+\begin{abstract}
+\noindent
+For a digraph $D$ and positive integers $s, k$, let $\pi_s(D)$ denote the minimum $s$-norm $\sum \min(s, |P|)$ of a vertex partition into directed paths, $\alpha_s(D)$ the maximum number of vertices covered by $s$ disjoint stable sets, $\chi_k(D)$ the minimum $k$-norm of a proper colouring, and $\lambda_k(D)$ the maximum number of vertices covered by $k$ disjoint paths. Hui Lei, Yongtang Shi, and Zhenyu Yang (\texttt{arXiv:2612.28170v1}) recently proved both of Linial's 1981 conjectures---$\pi_s(D) \le \alpha_s(D)$ and $\chi_k(D) \le \lambda_k(D)$---and showed that the Aharoni--Hartman--Hoffman conjecture is equivalent to restricted forms of Berge's strong path partition conjecture. \textbf{Every theorem taken from \texttt{arXiv:2612.28170v1} is due to Lei, Shi, and Yang; the conjectures are due to Linial, Berge, and Aharoni, Hartman, and Hoffman.} This paper presents an independent, self-contained pure-core \texttt{Lean~4.37.0} formalization (\texttt{Init} only, zero \texttt{Mathlib}, zero \texttt{sorry}, zero \texttt{native\_decide}; $20$ modules, $2{,}663$ lines, $206$ theorems) covering both conjectures, the unified search-forest theorem (Theorem~1.3(i)--(iii)), the orthogonality equivalences and $s = 3$ consequence (Theorem~1.7), Lemmas~2.2 and~2.6, Lemma~3.1 under its numerical bound, and both integer signed-gap identities of Proposition~3.7. It also formalizes an infinite family of disjoint transitive tournaments establishing that two size bounds used in the orthogonality reduction are sharp (not stated in \texttt{arXiv:2612.28170}; priority unassessed). All $15$ audited declarations pass \texttt{lake build} ($0$ warnings) and \texttt{lake env leanchecker -{}-fresh} identically on \texttt{x86\_64} and \texttt{aarch64} using strictly standard axioms $\{\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}\}$, corroborated by $16/16$ rejected altered theorem statements, $14/14$ full-rebuild rejected definition mutations, $34/36$ automated statement mutations killed ($17/17$ falsifying alarms killed, $0$ vacuity probes triggered), and exhaustive digraph enumeration.
+\end{abstract}
+
+\section{Background, Attribution, and Scope}
+\label{sec:intro}
+
+Greene and Kleitman (and Greene) established $\pi_s = \alpha_s$ and $\chi_k = \lambda_k$ for transitive acyclic digraphs (posets); neither equality holds for general digraphs, and in 1981 Linial~\cite{linial1981} conjectured that one inequality of each pair ($\pi_s(D) \le \alpha_s(D)$ and $\chi_k(D) \le \lambda_k(D)$) survives for all digraphs. Lei, Shi, and Yang~\cite{leishiyang2026} resolved both conjectures by deleting the back arcs of a depth-first search forest $F$ to form an acyclic digraph $H$, lifting stable-cut certificates in $H$ to stable sets of $D$ that are antichains of $F$, and charging discarded vertices injectively to cut vertices.
+
+\begin{scopebox}{Attribution, Prior Work, Search Scope, and Formalization Boundaries}
+\small
+\textbf{Credit \& Prior Work:} Every theorem from~\cite{leishiyang2026} is due to Lei, Shi, and Yang; the conjectures are due to Linial~\cite{linial1981}, Berge, and Aharoni, Hartman, and Hoffman. Linial's primal inequality (Conjecture~1.1) was formalized earlier in Lean (\nolinkurl{mlelarge/linial-berge-lean}) and in Rocq (\texttt{graph-conjectures-rocq}); this development is independent of both. \textbf{Search Scope:} No prior Lean~4 formalization of \texttt{arXiv:2612.28170} / Dual Conjecture~1.2 was found in dated searches of GitHub and Palomar (December~18, 2026); absence of a hit does not establish global priority. The sharpness families in Section~\ref{sec:sharp} are \textbf{not stated in \texttt{arXiv:2612.28170}; priority unassessed}. \\
+\textbf{Scope Boundaries:} Theorem~1.3(iv) (polynomial-time algorithm), Corollaries~1.8 (which relies on Berger--Ben-Arroyo Hartman~\cite{berger2008}) and~3.4, and Remarks~3.3 and~3.5 are not formalized. Lemma~3.1 is formalized under its numerical bound $n < (k+1)(s+1)$, and the main inequalities use integral assignment duality on $H$ rather than minimum-cost flows.
+\end{scopebox}
+
+\section{Formalized Statements in Pure-Core Lean~4.37.0}
+\label{sec:formal}
+
+Across $20$ pure-core \texttt{Lean~4.37.0}~\cite{moura2021lean4} modules in \nolinkurl{LinialDigraph/} ($2{,}663$ lines, $206$ theorems, $75$ definitions; \texttt{Init} only), a digraph is a duplicate-free vertex list with a loopless arc relation (opposite arcs permitted). All $15$ public theorems live in namespace \texttt{Linial} inside \nolinkurl{LinialDigraph/Solution.lean} (\texttt{b0d22690\ldots}):
+\begin{itemize}[leftmargin=1.6em,itemsep=1.5pt,topsep=2.5pt]
+  \item \textbf{Extrema \& Conjectures:} \texttt{minimum\_norm} and \texttt{maximum\_cover} certify that the saving-defined parameters $\pi_s, \chi_k, \alpha_s, \lambda_k$ are true attained minima and maxima; \texttt{linial\_primal} ($\pi_s(D) \le \alpha_s(D)$) and \texttt{linial\_dual} ($\chi_k(D) \le \lambda_k(D)$) settle Conjectures~1.1 and~1.2.
+  \item \textbf{Search Forests \& Acyclic Lemmas:} A search forest packages the DFS invariants (injective finishing times, subtree intervals, arc-generated ancestry, and non-forward back-arc condition). \texttt{linial\_unified} establishes existence of a search forest and proves Theorem~1.3(i)--(iii) (antichain witnesses and acyclic dicolourings for oriented graphs) for \emph{every} such forest. Also formalized: \texttt{forest\_through} (Lemma~2.2), \texttt{dag\_concavity}/\texttt{dag\_conjugacy}/\texttt{dag\_stable\_cuts} (Lemma~2.6), \texttt{prefix\_formula} (Lemma~3.1 for $n < (k+1)(s+1)$), and \texttt{gap\_duality} (Proposition~3.7 over $\mathbb{Z}$, avoiding truncated subtraction).
+  \item \textbf{Orthogonality Equivalences (Theorem~1.7):} \texttt{AHH} and \texttt{Berge R} are quantified globally over all vertex types, vertex lists, and arc relations without assuming either; \texttt{orthogonal\_equivalence} establishes equivalence of \texttt{AHH} with both restricted forms of \texttt{Berge} (singleton or clique short paths) plus implication from unrestricted \texttt{Berge}, and \texttt{ahh\_implies\_berge\_three} derives the $s = 3$ consequence.
+\end{itemize}
+
+\section{Sharpness of Two Size Bounds (Additional Results)}
+\label{sec:sharp}
+
+\begin{theorem}[Disjoint Transitive Tournaments, \textup{\texttt{orthogonal\_threshold\_sharp}} \& \textup{\texttt{floor\_threshold\_sharp}}]
+\label{thm:sharp}
+\textup{(Not stated in \texttt{arXiv:2612.28170}; priority unassessed.)} For all $k, s \ge 1$, let $D$ be the disjoint union of $k + 1$ transitive tournaments of order $s + 1$, so $n = (k+1)(s+1)$. Then:
+\begin{enumerate}[leftmargin=1.6em,itemsep=1pt,topsep=2pt]
+  \item $\lambda_{k+1}(D) = \lambda_k(D) + s + 1$ (so the hypothesis of Lemma~3.1 fails at $j = k + 1$), and the prefix identity fails ($\pi_s(\tilde{D}) + \lambda_k(D) < n + ks$).
+  \item An orthogonal proper colouring exists for the canonical optimal $k$-path family, yet every proper colouring orthogonal to any optimal family of $k$ paths has at least $s + 1$ colour classes of size at least $k + 1$.
+\end{enumerate}
+In particular, at $s = 2$ ($n = 3(k+1)$, i.e., $k = \lfloor n/3 \rfloor - 1$), every orthogonal colouring has at least three non-singleton classes, showing that the two-class conclusion of Corollary~1.8 fails one step below its threshold even though orthogonal colourings still exist.
+\end{theorem}
+\begin{proof}[Proof outline (formalized in \texttt{LinialDigraph/Sharp.lean})]
+Any $k$ vertex-disjoint paths of maximum coverage miss an entire tournament of $s + 1$ pairwise-adjacent vertices, forcing those vertices into $s + 1$ distinct colour classes. Each such class contains an uncovered vertex and therefore meets fewer than $|C|$ paths; orthogonality then forces it to meet all $k$ paths, giving $|C| \ge k + 1$. Colouring by rank inside each tournament attains equality.
+\end{proof}
+
+\section{Dual-ISA Verification, Anti-Vacuity Audit, and Exhaustive Census}
+\label{sec:verify}
+
+All $20$ unmodified modules were verified under official \texttt{Lean~4.37.0} (commit \texttt{8ace68f1\ldots}) on both \texttt{x86\_64} and \texttt{aarch64} and cross-checked against exhaustive enumeration of small labelled digraphs (Table~\ref{tab:verify}):
+
+\begin{table}[htbp]
+\centering
+\caption{Dual-ISA Lean~4.37.0 kernel checks, specification mutation audit, and exhaustive digraph enumeration ($0$ untriaged falsifying alarms).}
+\label{tab:verify}
+\scriptsize
+\setlength{\tabcolsep}{4.5pt}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\textwidth}{@{}lrrX@{}}
+\toprule
+\textbf{Verification Layer} & \textbf{Scope} & \textbf{Result} & \textbf{Details} \\
+\midrule
+\texttt{lake build} + \texttt{leanchecker} & $20$ mods, $2{,}663$\,L & \texttt{PASS} ($0$/$0$) & Identical on \texttt{x86\_64} \& \texttt{aarch64}; $15/15$ std.\ axioms only \\
+\rowcolor{RowShade}
+Altered theorem statements & $16$ variants & $16/16$ killed & $15$ false statements (with counterexamples) + $1$ \texttt{AHH} pin \\
+\texttt{Defs.lean} cross-module & $14$ rebuilds & $14/14$ killed & Full-package rebuilds testing altered core definitions \\
+\rowcolor{RowShade}
+Automated statement sweep & $36$ mutants & $34/36$ killed & $17/17$ falsifying killed; $0$ vacuity probes; $2$ benign unused \texttt{\_hk}/\texttt{\_hs} \\
+Exhaustive digraph census & $n \le 4$ & $0$ violations & $4{,}166$ digraphs (Linial); $241$ pairs (Thm.~1.3); $2{,}048$ Prop.~3.7; $46{,}530$/$62{,}868$ \texttt{AHH}/\texttt{Berge} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\noindent
+The two surviving automated mutants drop the unused positivity hypotheses \texttt{\_hk : 0 < k} and \texttt{\_hs : 0 < s} in \texttt{orthogonal\_threshold\_sharp}, meaning the proved theorem is strictly stronger than stated. Running \texttt{python3 -IB repro/verify\_all.py} verifies exact SHA-256 digests of all $20$ Lean modules, static token hygiene, and $3/3$ mandatory failing negative controls; passing \texttt{-{}-lake <path>} executes the live build and \texttt{leanchecker -{}-fresh}.
+
+\section{Conclusion}
+We have presented an independent pure-core \texttt{Lean~4.37.0} formalization of Lei, Shi, and Yang's proof of Linial's primal and dual digraph conjectures and orthogonality equivalences~\cite{leishiyang2026}, together with a formalized infinite tournament family showing sharpness of two orthogonality size bounds (priority unassessed), dual-ISA kernel-verified with zero untriaged mutation alarms.
+
+{\footnotesize
+\bibliographystyle{plain}
+\bibliography{references}
+}
+
+\end{document}

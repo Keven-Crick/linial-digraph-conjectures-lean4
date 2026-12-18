@@ -1,0 +1,24 @@
+{
+  "title": "Linial's Digraph Conjectures and Orthogonal Colourings",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "description": "Version 1.0.0. A pure-core Lean 4.37.0 formalization (Init only, zero Mathlib, zero sorry, zero native_decide; 20 modules, 2,663 lines, 206 theorems) of the main results of Hui Lei, Yongtang Shi, and Zhenyu Yang (arXiv:2612.28170v1, Proof of Linial's conjectures on path partitions and colourings of digraphs): Linial's primal conjecture pi_s(D) <= alpha_s(D) and dual conjecture chi_k(D) <= lambda_k(D) for every digraph, the unified search-forest theorem (Theorem 1.3(i)-(iii)) with antichain witnesses and acyclic dicolourings for oriented graphs, the equivalence of the Aharoni-Hartman-Hoffman conjecture with two restricted forms of Berge's strong path partition conjecture and its consequence for s = 3 (Theorem 1.7), Lemmas 2.2 and 2.6, Lemma 3.1 under its numerical bound n < (k+1)(s+1), and both integer signed-gap identities of Proposition 3.7. It also formalizes an infinite family of disjoint transitive tournaments showing that the bound n < (k+1)(s+1) in Lemma 3.1 and the two-class bound of Corollary 1.8 are sharp (not stated in arXiv:2612.28170; priority unassessed). All 15 audited declarations pass lake build (0 warnings) and lake env leanchecker --fresh identically on x86_64 and aarch64 using strictly standard axioms {propext, Classical.choice, Quot.sound}, backed by 16/16 rejected altered theorem statements, 14/14 full-rebuild rejected definition mutations, and 36 automated statement mutations (34 killed, 17/17 falsifying alarms killed, 0 vacuity probes triggered, 2 benign unused positivity hypotheses _hk/_hs in orthogonal_threshold_sharp). The mathematics of arXiv:2612.28170 is due to Lei, Shi, and Yang; the conjectures are due to Linial, Berge, and Aharoni, Hartman, and Hoffman. Linial's primal inequality was formalized earlier in Lean (mlelarge/linial-berge-lean) and in Rocq (graph-conjectures-rocq); this development is independent of both. No prior Lean 4 formalization of arXiv:2612.28170 / Dual Conjecture 1.2 was found in dated searches of GitHub and Palomar (December 18, 2026); absence of a hit does not establish global priority.",
+  "creators": [
+    {
+      "name": "Crick, Keven",
+      "affiliation": "Independent Researcher",
+      "orcid": "0009-0005-1705-5205"
+    }
+  ],
+  "keywords": [
+    "Linial's conjecture",
+    "path partitions",
+    "digraph colouring",
+    "Berge's conjecture",
+    "orthogonal colourings",
+    "Lean 4",
+    "formal verification"
+  ],
+  "license": "apache-2.0",
+  "access_right": "open"
+}

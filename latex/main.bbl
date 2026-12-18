@@ -1,0 +1,27 @@
+\begin{thebibliography}{1}
+
+\bibitem{berger2008}
+Eli Berger and Irith Ben-Arroyo~Hartman.
+\newblock Proof of {Berge}'s strong path partition conjecture for $k = 2$.
+\newblock {\em European Journal of Combinatorics}, 29(1):179--192, 2008.
+
+\bibitem{moura2021lean4}
+Leonardo de~Moura and Sebastian Ullrich.
+\newblock The {Lean~4} theorem prover and programming language.
+\newblock In {\em Automated Deduction -- CADE 28}, Lecture Notes in Computer
+  Science, pages 625--635. Springer, 2021.
+
+\bibitem{leishiyang2026}
+Hui Lei, Yongtang Shi, and Zhenyu Yang.
+\newblock Proof of {Linial}'s conjectures on path partitions and colourings of
+  digraphs.
+\newblock arXiv:2612.28170, \url{https://arxiv.org/abs/2612.28170}, December
+  2026.
+
+\bibitem{linial1981}
+Nathan Linial.
+\newblock Extending the {Greene--Kleitman} theorem to directed graphs.
+\newblock {\em Journal of Combinatorial Theory, Series A}, 30(3):331--334,
+  1981.
+
+\end{thebibliography}

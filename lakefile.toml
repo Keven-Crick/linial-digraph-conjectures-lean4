@@ -1,0 +1,7 @@
+name = "LinialDigraph"
+version = "0.1.0"
+defaultTargets = ["LinialDigraph"]
+
+[[lean_lib]]
+name = "LinialDigraph"
+globs = ["LinialDigraph.+"]

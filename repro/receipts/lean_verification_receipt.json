@@ -1,0 +1,132 @@
+{
+  "schema": "linial_digraph.lean_verification_receipt.v1",
+  "verdict": "PASS",
+  "exit_code": 0,
+  "lean_version": "4.37.0",
+  "lean_commit": "8ace68f13a4e75a6379035dc8cb6366221ca8c1d",
+  "allowed_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "forbidden_tokens_in_code": [],
+  "nonstandard_axioms": [],
+  "audited_declarations": 15,
+  "total_modules": 20,
+  "total_lines": 2663,
+  "total_theorems": 206,
+  "modules": [
+    {
+      "path": "LinialDigraph/Assign.lean",
+      "sha256": "aea2b44d040089fdcad33d9b682f027d9e2992c3965a98c728e3f2141cbdec73"
+    },
+    {
+      "path": "LinialDigraph/Basic.lean",
+      "sha256": "8d73b50d7af4149f67b01bd5e3a5cb4811e375a031a03b38b00da93b45eb1bf5"
+    },
+    {
+      "path": "LinialDigraph/Bridge.lean",
+      "sha256": "0361bf415fbc72d2eaaba04946ff077b8c6460fd411625f34b4184d6c766c342"
+    },
+    {
+      "path": "LinialDigraph/Colour.lean",
+      "sha256": "1888bc0bfab2950e2b6f53e15e559c579d193629acc2f6547994ee797530a98e"
+    },
+    {
+      "path": "LinialDigraph/Core.lean",
+      "sha256": "5fc32a05c3c8feeefde803eb5a7b6d4d79a76f2f3486783a01e6622c146e6969"
+    },
+    {
+      "path": "LinialDigraph/Count.lean",
+      "sha256": "663807907ba5c21e702a84fb4128b5b684db1f8fc861e99bc8905a5cd0005773"
+    },
+    {
+      "path": "LinialDigraph/DAG.lean",
+      "sha256": "734643113b52a49c8bc9f3b0302d36e3a44870bddb2fdd06d6eb588e916e182a"
+    },
+    {
+      "path": "LinialDigraph/Defs.lean",
+      "sha256": "76e4ef75358aa7c1e5e766c884e19e83d5294f0c9e2915a2cb9bc8150a22e399"
+    },
+    {
+      "path": "LinialDigraph/DFS.lean",
+      "sha256": "50436c277452b435838a57c2d72216a1fc3f86d06d166832f5c7a5df83997151"
+    },
+    {
+      "path": "LinialDigraph/Equivalent.lean",
+      "sha256": "853b57354cab624431eda54b79e178401551834522fd3bebb62b7cc68b2e6119"
+    },
+    {
+      "path": "LinialDigraph/Family.lean",
+      "sha256": "e069a29728c205479fe5e7a92ac9223b4d76c6dfa7d1d305e06c2eca722222fe"
+    },
+    {
+      "path": "LinialDigraph/Gadgets.lean",
+      "sha256": "c2c677659f62ec5289ddab8d8ed813d33587cb36b1f99123140375668f028b61"
+    },
+    {
+      "path": "LinialDigraph/Grid.lean",
+      "sha256": "1af5d3afaf7e8c8014978f8e55ad809c060997478d294b7b68c2fda8d1f2858c"
+    },
+    {
+      "path": "LinialDigraph/Hit.lean",
+      "sha256": "825233d0318926522b53c1d43a7f9308edd4724d1204b9a30811376ad89cae95"
+    },
+    {
+      "path": "LinialDigraph/Level.lean",
+      "sha256": "f3ceab58560d6d7fedc7d9c05cf9472d22fdd27265473f80b5b5f8f771ef2c28"
+    },
+    {
+      "path": "LinialDigraph/Network.lean",
+      "sha256": "4e8c204242a9842d5c9c608913d2a1d176688532a8c98dbd222187da93925440"
+    },
+    {
+      "path": "LinialDigraph/Norm.lean",
+      "sha256": "6df1178cb6b18fa0503e6a7a0eae2cff609a5fe03b921033c740beaa00325e6f"
+    },
+    {
+      "path": "LinialDigraph/Paths.lean",
+      "sha256": "e78b843712d0c34ce610301a41f1ed382413d2b6a6b17767ac585ee66fda02e9"
+    },
+    {
+      "path": "LinialDigraph/Sharp.lean",
+      "sha256": "fa1675b8805afc8ff103b165a73d6bd54cb8b5df8fb769c815a27a97adb9a01f"
+    },
+    {
+      "path": "LinialDigraph/Solution.lean",
+      "sha256": "b0d22690d5c4af5b1113981ba16e786358434d64dc49595fb217b8cdd66ca3a5"
+    }
+  ],
+  "architecture_confirmations": [
+    {
+      "arch": "x86_64-unknown-linux-gnu",
+      "lake_build_exit": 0,
+      "leanchecker_fresh_exit": 0,
+      "errors": 0,
+      "warnings": 0,
+      "verdict": "PASS"
+    },
+    {
+      "arch": "aarch64-unknown-linux-gnu",
+      "lake_build_exit": 0,
+      "leanchecker_fresh_exit": 0,
+      "errors": 0,
+      "warnings": 0,
+      "verdict": "PASS"
+    }
+  ],
+  "anti_vacuity_audit": {
+    "statement_variants_killed": 16,
+    "statement_variants_total": 16,
+    "defs_cross_module_killed": 14,
+    "defs_cross_module_total": 14,
+    "automated_mutants_total": 36,
+    "automated_mutants_killed": 34,
+    "falsifying_alarms_killed": 17,
+    "falsifying_alarms_total": 17,
+    "vacuity_probes_triggered": 0,
+    "benign_survivors": 2,
+    "benign_survivors_note": "M3_HYP_DROP of unused _hk : 0 < k and _hs : 0 < s in orthogonal_threshold_sharp (proved statement is strictly stronger than claimed).",
+    "untriaged_falsifying_alarms": 0
+  }
+}

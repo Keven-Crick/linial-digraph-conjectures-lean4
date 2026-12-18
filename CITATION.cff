@@ -1,0 +1,35 @@
+cff-version: 1.2.0
+message: "If you use this manuscript or Lean 4 formalization, please cite it as below, and cite Lei, Shi, and Yang (arXiv:2612.28170) and Linial (1981)."
+type: software
+title: "Linial's Digraph Conjectures and Orthogonal Colourings"
+version: "1.0.0"
+date-released: "2026-12-18"
+license: Apache-2.0
+authors:
+  - family-names: "Crick"
+    given-names: "Keven"
+    email: "kevencrick@icloud.com"
+    orcid: "https://orcid.org/0009-0005-1705-5205"
+    affiliation: "Independent Researcher"
+keywords:
+  - "Linial's conjecture"
+  - "path partitions"
+  - "digraph colouring"
+  - "Berge's conjecture"
+  - "orthogonal colourings"
+  - "Lean 4"
+  - "formal verification"
+references:
+  - type: article
+    title: "Proof of Linial's conjectures on path partitions and colourings of digraphs"
+    authors:
+      - family-names: "Lei"
+        given-names: "Hui"
+      - family-names: "Shi"
+        given-names: "Yongtang"
+      - family-names: "Yang"
+        given-names: "Zhenyu"
+    identifiers:
+      - type: other
+        value: "arXiv:2612.28170"
+    year: 2026
